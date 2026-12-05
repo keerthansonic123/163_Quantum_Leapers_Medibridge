@@ -111,6 +111,10 @@ npm run dev
 - Partner with private hospitals
 - Secure authentication and a production database
 
+To view the application, use the below link :
+
+[Click here](https://medibridge-163.ai.studio)
+
 ## Team
 
 163 - Team Quantum Leapers, HackBites 4.0, Global Academy of Technology, Bengaluru.
