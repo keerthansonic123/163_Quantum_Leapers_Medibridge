@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, KeyRound, ShieldCheck, Smartphone, Stethoscope, UserRound } from 'lucide-react';
+import { AlertCircle, ArrowLeft, KeyRound, Phone, ShieldCheck, Smartphone, Stethoscope, UserRound } from 'lucide-react';
 import { AuthSession, Doctor, Language, Patient, UserRole } from '../types';
 import { t } from '../i18n/translations';
 
@@ -10,6 +10,7 @@ interface AuthScreenProps {
   patients: Patient[];
   onBackHome: () => void;
   onLoginSuccess: (session: AuthSession) => void;
+  onOpenEmergencyDonors?: () => void;
 }
 
 function normalizePhone(val: string): string {
@@ -23,6 +24,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
   patients,
   onBackHome,
   onLoginSuccess,
+  onOpenEmergencyDonors,
 }) => {
   const [authMode, setAuthMode] = useState<'password' | 'otp'>('password');
   const [identifier, setIdentifier] = useState('');
@@ -303,6 +305,38 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
           </div>
         </div>
       </section>
+
+      {onOpenEmergencyDonors && (
+        <div className="mt-5 rounded-2xl border border-red-200 bg-white p-4 space-y-3">
+          <button
+            type="button"
+            onClick={onOpenEmergencyDonors}
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-red-700 px-4 py-3 text-base font-bold text-white hover:bg-red-800 transition-colors"
+          >
+            <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>{t(language, 'emergencyDonorBtn')}</span>
+          </button>
+          <div className="grid grid-cols-2 gap-2">
+            <a
+              href="tel:108"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-base font-semibold text-red-800 hover:bg-red-100 whitespace-nowrap"
+            >
+              <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t(language, 'emergencyCall108Short')}</span>
+            </a>
+            <a
+              href="tel:112"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-base font-semibold text-slate-900 hover:bg-slate-100 whitespace-nowrap"
+            >
+              <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t(language, 'emergencyCall112Short')}</span>
+            </a>
+          </div>
+          <p className="text-center text-base text-slate-600">
+            {t(language, 'emergencyNoLoginHint')}
+          </p>
+        </div>
+      )}
     </main>
   );
 };

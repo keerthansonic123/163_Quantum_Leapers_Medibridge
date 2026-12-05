@@ -1,6 +1,14 @@
 import { Language } from '../types';
 import { ADDON_EN, ADDON_HI, ADDON_KN, ADDON_TA, ADDON_TE, AddonTranslationKey } from './addonTranslations';
 import { CORE_TA, CORE_TE } from './taTeCoreTranslations';
+import {
+  EMERGENCY_EN,
+  EMERGENCY_HI,
+  EMERGENCY_KN,
+  EMERGENCY_TA,
+  EMERGENCY_TE,
+  EmergencyTranslationKey,
+} from '../emergencyDonors/emergencyTranslations';
 
 export const LANGUAGE_LABELS: Record<Language, string> = {
   en: 'English',
@@ -233,7 +241,7 @@ const en = {
 };
 
 export type CoreTranslationKey = keyof typeof en;
-export type TranslationKey = CoreTranslationKey | AddonTranslationKey;
+export type TranslationKey = CoreTranslationKey | AddonTranslationKey | EmergencyTranslationKey;
 
 const hi: Record<CoreTranslationKey, string> = {
   appName: 'MediBridge',
@@ -648,11 +656,11 @@ const kn: Record<CoreTranslationKey, string> = {
 };
 
 export const DICTIONARIES: Record<Language, Record<TranslationKey, string>> = {
-  en: { ...en, ...ADDON_EN },
-  hi: { ...hi, ...ADDON_HI },
-  kn: { ...kn, ...ADDON_KN },
-  ta: { ...CORE_TA, ...ADDON_TA },
-  te: { ...CORE_TE, ...ADDON_TE },
+  en: { ...en, ...ADDON_EN, ...EMERGENCY_EN },
+  hi: { ...hi, ...ADDON_HI, ...EMERGENCY_EN, ...EMERGENCY_HI },
+  kn: { ...kn, ...ADDON_KN, ...EMERGENCY_EN, ...EMERGENCY_KN },
+  ta: { ...CORE_TA, ...ADDON_TA, ...EMERGENCY_EN, ...EMERGENCY_TA },
+  te: { ...CORE_TE, ...ADDON_TE, ...EMERGENCY_EN, ...EMERGENCY_TE },
 };
 
 export function t(lang: Language, key: TranslationKey): string {

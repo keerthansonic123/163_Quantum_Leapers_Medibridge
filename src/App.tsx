@@ -27,6 +27,7 @@ import { DoctorDashboard } from './components/DoctorDashboard';
 import { PatientDashboard, PatientTab } from './components/PatientDashboard';
 import { PortalShell } from './components/PortalShell';
 import { AlertsMessagingPanel } from './components/AlertsMessagingPanel';
+import { EmergencyDonorHub } from './emergencyDonors/components/EmergencyDonorHub';
 
 function getCurrentPath(): string {
   if (typeof window === 'undefined') return '/';
@@ -51,6 +52,7 @@ export default function App() {
   const [route, setRoute] = useState<string>(() => getCurrentPath());
   const [roleNotice, setRoleNotice] = useState('');
   const [requestedPatientTab, setRequestedPatientTab] = useState<PatientTab | null>(null);
+  const [lastLoginRoute, setLastLoginRoute] = useState<string>('/login');
 
   useEffect(() => {
     saveLanguage(language);
@@ -205,6 +207,10 @@ export default function App() {
           onSelectPatientPortal={() =>
             navigate(session?.role === 'patient' ? '/patient' : '/login/patient')
           }
+          onOpenEmergencyDonors={() => {
+            setLastLoginRoute('/login');
+            navigate('/emergency-donors');
+          }}
         />
       )}
 
@@ -216,6 +222,10 @@ export default function App() {
           patients={state.patients}
           onBackHome={() => navigate('/')}
           onLoginSuccess={handleLoginSuccess}
+          onOpenEmergencyDonors={() => {
+            setLastLoginRoute('/login/doctor');
+            navigate('/emergency-donors');
+          }}
         />
       )}
 
@@ -227,6 +237,18 @@ export default function App() {
           patients={state.patients}
           onBackHome={() => navigate('/')}
           onLoginSuccess={handleLoginSuccess}
+          onOpenEmergencyDonors={() => {
+            setLastLoginRoute('/login/patient');
+            navigate('/emergency-donors');
+          }}
+        />
+      )}
+
+      {route === '/emergency-donors' && (
+        <EmergencyDonorHub
+          language={language}
+          backPath={lastLoginRoute}
+          onNavigateBack={() => navigate(lastLoginRoute)}
         />
       )}
 
