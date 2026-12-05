@@ -1,0 +1,6 @@
+{
+  "name": "MediBridge",
+  "description": "Remote-care platform connecting hospital doctors, village health workers, and patients across English, Hindi, and Kannada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
